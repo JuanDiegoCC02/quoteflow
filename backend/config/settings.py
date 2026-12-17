@@ -14,9 +14,8 @@ def env_list(name, default=""):
 
 
 DEBUG = os.getenv("DEBUG", "False") == "True"
-SECRET_KEY = os.environ["SECRET_KEY"] 
+SECRET_KEY = os.environ["SECRET_KEY"]  # fail fast if missing
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
-
 # Render provides this variable automatically
 RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
@@ -32,6 +31,8 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "accounts",
+    "quotes",
+    "projects",
 ]
 
 MIDDLEWARE = [
@@ -88,7 +89,9 @@ REST_FRAMEWORK = {
     ],
     # Private by default: public views must opt in explicitly
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "DEFAULT_THROTTLE_RATES": {"auth": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"auth": "10/min", "quotes": "10/hour", "messages": "30/min"},
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 20,
 }
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
