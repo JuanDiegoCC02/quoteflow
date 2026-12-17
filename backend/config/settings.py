@@ -17,6 +17,11 @@ DEBUG = os.getenv("DEBUG", "False") == "True"
 SECRET_KEY = os.environ["SECRET_KEY"] 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
 
+# Render provides this variable automatically
+RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
