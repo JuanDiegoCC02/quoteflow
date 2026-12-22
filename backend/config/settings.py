@@ -14,9 +14,8 @@ def env_list(name, default=""):
 
 
 DEBUG = os.getenv("DEBUG", "False") == "True"
-SECRET_KEY = os.environ["SECRET_KEY"]  # fail fast if missing
+SECRET_KEY = os.environ["SECRET_KEY"]  
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
-# Render provides this variable automatically
 RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
@@ -87,9 +86,8 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
-    # Private by default: public views must opt in explicitly
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "DEFAULT_THROTTLE_RATES": {"auth": "10/min", "quotes": "10/hour", "messages": "30/min"},
+    "DEFAULT_THROTTLE_RATES": {"auth": "10/min", "quotes": "10/hour", "messages": "30/min", "ai": "5/hour"},
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
 }
@@ -113,3 +111,8 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 3600
+
+# AI (Gemini)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_TIMEOUT_SECONDS = 20
